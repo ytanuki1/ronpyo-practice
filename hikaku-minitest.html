@@ -1,0 +1,3503 @@
+```html
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語構文マスター | 比較級・最上級 演習＆並べ替えアプリ</title>
+  <script>
+    // =========================================================================
+    // 【英語 比較級・最上級構文データベース（全35問）】
+    // 画像1・2（重要構文編 No.1〜18）＆ 画像3（Let's Practice No.19〜35）
+    // =========================================================================
+    const GRAMMAR_DATABASE = [
+      // --- 画像1 & 2：比較級・最上級を使った構文（No.1〜18） ---
+      {
+        id: 1,
+        section: "比較級構文",
+        label: "プリント 4",
+        pattern: "比較級 and 比較級",
+        meaning: "ますます〜、だんだん〜",
+        japanese: "私の犬はますます太ってきている。",
+        template: "My dog is {0} {1} {2} {3}.",
+        blanks: ["getting", "fatter", "and", "fatter"],
+        fullSentence: "My dog is getting fatter and fatter.",
+        reorderChunks: ["My dog", "is getting", "fatter", "and", "fatter."],
+        distractors: [
+          "getting fatter than fatter",
+          "getting more fat and fat",
+          "getting fat and fatter"
+        ],
+        note: "「ますます〜」は〈比較級 and 比較級〉で表します。fatter than fatter としないよう注意！fat は短母音＋子音字なので t を重ねて fatter にします。"
+      },
+      {
+        id: 2,
+        section: "比較級構文",
+        label: "プリント 5(1)",
+        pattern: "The 比較級 SV, the 比較級 S'V'",
+        meaning: "〜すればするほど、ますます…",
+        japanese: "この映画は見れば見るほど、ますます好きになります。",
+        template: "{0} {1} I see this movie, {2} {3} I like it.",
+        blanks: ["The", "more", "the", "more"],
+        fullSentence: "The more I see this movie, the more I like it.",
+        reorderChunks: ["The more", "I see", "this movie,", "the more", "I like it."],
+        distractors: [
+          "More / more",
+          "The most / the most",
+          "As more / as more"
+        ],
+        note: "超頻出構文！文頭から〈The ＋ 比較級 ＋ S ＋ V, the ＋ 比較級 ＋ S' ＋ V'〉の語順になります。"
+      },
+      {
+        id: 3,
+        section: "比較級構文",
+        label: "プリント 5(2)",
+        pattern: "The 比較級, the 比較級",
+        meaning: "〜すればするほど、ますます…（省略形）",
+        japanese: "早ければ早いほどよい。",
+        template: "{0} {1}, {2} {3}.",
+        blanks: ["The", "sooner", "the", "better"],
+        fullSentence: "The sooner, the better.",
+        reorderChunks: ["The", "sooner,", "the", "better."],
+        distractors: [
+          "The soon, the good",
+          "The earlier, the best",
+          "Sooner, better"
+        ],
+        note: "〈The sooner (it is), the better (it is).〉の主語と動詞が省略された慣用表現です。"
+      },
+      {
+        id: 4,
+        section: "比較級構文",
+        label: "プリント 5(3)",
+        pattern: "The 比較級 SV, the 比較級 S'V'",
+        meaning: "〜すればするほど、ますます…",
+        japanese: "そのマニュアルを読めば読むほど、私は混乱した。",
+        template: "{0} {1} I read the manual, {2} {3} {4} I got.",
+        blanks: ["The", "more", "the", "more", "confused"],
+        fullSentence: "The more I read the manual, the more confused I got.",
+        reorderChunks: ["The more", "I read", "the manual,", "the more confused", "I got."],
+        distractors: [
+          "The more I read / the confused more I got",
+          "The much I read / the more confusing I got",
+          "More I read / more confused I got"
+        ],
+        note: "後半は I got more confused の more confused（比較級）がまとまって the の直前に移動します。"
+      },
+      {
+        id: 5,
+        section: "比較級構文",
+        label: "プリント 6",
+        pattern: "all the 比較級 for [because] ...",
+        meaning: "〜なのでそれだけいっそう…、〜のためになおさら…",
+        japanese: "私は彼の下手な冗談のためにますます彼が好きだ。",
+        template: "I like him {0} {1} {2} {3} his poor jokes.",
+        blanks: ["all", "the", "more", "for"],
+        fullSentence: "I like him all the more for his poor jokes.",
+        reorderChunks: ["I like him", "all the more", "for", "his poor jokes."],
+        distractors: [
+          "none the less for",
+          "all the most for",
+          "all more than"
+        ],
+        note: "理由を表す前置詞 for と組み合わせて「〜だからいっそう…」を表します。the は理由を表す副詞的用法です。"
+      },
+      {
+        id: 6,
+        section: "比較級構文",
+        label: "プリント 7",
+        pattern: "none [not] the 比較級 for ...",
+        meaning: "〜にもかかわらずやはり…、〜だからといって少しも…ない",
+        japanese: "彼には欠点があるがそれでも私は彼が好きだ。",
+        template: "I like him {0} {1} {2} {3} his faults.",
+        blanks: ["none", "the", "less", "for"],
+        fullSentence: "I like him none the less for his faults.",
+        reorderChunks: ["I like him", "none the less", "for", "his faults."],
+        distractors: [
+          "all the more for",
+          "no less than for",
+          "none the least of"
+        ],
+        note: "less のスペル（s が2つ）に注意！〈none the less for A〉で「Aにもかかわらずやはり」という譲歩の意味になります。"
+      },
+      {
+        id: 7,
+        section: "比較級構文",
+        label: "プリント 8",
+        pattern: "what is [what's] more",
+        meaning: "その上、さらに",
+        japanese: "彼はギターが弾ける。その上ピアノもうまい。",
+        template: "He can play the guitar, and {0} {1}, he can play the piano well.",
+        blanks: ["what's", "more"],
+        altBlanks: { 0: ["what's", "what is"] },
+        fullSentence: "He can play the guitar, and what's more, he can play the piano well.",
+        reorderChunks: ["He can play", "the guitar,", "and what's more,", "he can play", "the piano well."],
+        distractors: [
+          "what was worse",
+          "more or less",
+          "which is most"
+        ],
+        note: "プラスの情報を付け加えるときの挿入表現。「さらに悪いことには」は what is [was] worse を使います。"
+      },
+      {
+        id: 8,
+        section: "比較級構文",
+        label: "プリント 9",
+        pattern: "what is [was] worse",
+        meaning: "さらに悪いことには",
+        japanese: "すごく寒かった。さらに悪いことには雪が降ってきた。",
+        template: "It was very cold. {0} {1} {2}, it started snowing.",
+        blanks: ["What", "was", "worse"],
+        altBlanks: { 1: ["was", "is"] },
+        fullSentence: "It was very cold. What was worse, it started snowing.",
+        reorderChunks: ["What", "was", "worse,", "it started", "snowing."],
+        distractors: [
+          "What was more",
+          "Which was bad",
+          "What is worst"
+        ],
+        note: "マイナスの内容にさらに悪いことを付け加える表現。文全体の時制（過去）に合わせて What was worse とします。"
+      },
+      {
+        id: 9,
+        section: "比較級構文",
+        label: "プリント 10",
+        pattern: "know better than to do",
+        meaning: "〜するほど愚かではない、〜しないだけの分別がある",
+        japanese: "そんな話を信じるほど馬鹿じゃないよ。",
+        template: "I {0} {1} {2} {3} believe such a story.",
+        blanks: ["know", "better", "than", "to"],
+        fullSentence: "I know better than to believe such a story.",
+        reorderChunks: ["I", "know better", "than to", "believe", "such a story."],
+        distractors: [
+          "know well than to",
+          "am better than to",
+          "know best not to"
+        ],
+        note: "超頻出イディオム！否定語 not がなくても「〜するほど愚かではない（〜しないだけの分別がある）」という否定の意味になります。"
+      },
+      {
+        id: 10,
+        section: "比較級構文",
+        label: "プリント 11",
+        pattern: "more than ... / less than ...",
+        meaning: "〜以上（〜より多く） / 〜未満（〜より少なく）",
+        japanese: "昨日は10時間以上勉強した。ゆうべは3時間も眠っていない。",
+        template: "I studied for {0} {1} 10 hours yesterday. / I slept for {2} {3} 3 hours last night.",
+        blanks: ["more", "than", "less", "than"],
+        fullSentence: "I studied for more than 10 hours yesterday. I slept for less than 3 hours last night.",
+        reorderChunks: ["I slept", "for", "less than", "3 hours", "last night."],
+        distractors: [
+          "no more than / no less than",
+          "not more than / not less than",
+          "much than / little than"
+        ],
+        note: "more than は「〜より多く（〜以上）」、less than は「〜より少なく（〜未満）」を表す基本表現です。"
+      },
+      {
+        id: 11,
+        section: "比較級構文",
+        label: "プリント 12",
+        pattern: "not more than ... (= at most)",
+        meaning: "多くても〜、せいぜい〜",
+        japanese: "多くても12人しかそのエレベーターに乗れない。",
+        template: "{0} {1} {2} 12 people are allowed in the elevator. (= {3} {4})",
+        blanks: ["Not", "more", "than", "at", "most"],
+        fullSentence: "Not more than 12 people are allowed in the elevator.",
+        reorderChunks: ["Not more than", "12 people", "are allowed", "in the elevator."],
+        distractors: [
+          "No more than / only",
+          "Not less than / at least",
+          "No less than / as many as"
+        ],
+        note: "not more than ＝ at most（多くても・せいぜい）。no more than（たった〜しか）との混同に注意！"
+      },
+      {
+        id: 12,
+        section: "比較級構文",
+        label: "プリント 13",
+        pattern: "not less than ... (= at least)",
+        meaning: "少なくとも〜",
+        japanese: "少なくとも修理には5万円かかるだろう。",
+        template: "The repairs will cost {0} {1} {2} 50,000 yen. (= {3} {4})",
+        blanks: ["not", "less", "than", "at", "least"],
+        fullSentence: "The repairs will cost not less than 50,000 yen.",
+        reorderChunks: ["The repairs", "will cost", "not less than", "50,000 yen."],
+        distractors: [
+          "no less than / at least",
+          "not more than / at most",
+          "no more than / only"
+        ],
+        note: "【重要注意】「少なくとも（＝ at least）」は not less than です！no less than にすると「5万円もの（大金が）」という意味になります。"
+      },
+      {
+        id: 13,
+        section: "比較級構文",
+        label: "プリント 14",
+        pattern: "no more than ... (= only)",
+        meaning: "たった〜しか…ない",
+        japanese: "私はたったの5ドルしか持っていない。",
+        template: "I have {0} {1} {2} 5 dollars. (= {3})",
+        blanks: ["no", "more", "than", "only"],
+        fullSentence: "I have no more than 5 dollars.",
+        reorderChunks: ["I have", "no more than", "5 dollars."],
+        distractors: [
+          "not more than / at most",
+          "no less than / at least",
+          "not less than / only"
+        ],
+        note: "no は「差がゼロ（＝しかない）」という感情を表し、no more than ＝ only（たった〜しか）になります。"
+      },
+      {
+        id: 14,
+        section: "比較級構文",
+        label: "プリント 15",
+        pattern: "no less than ... (= as much/many as)",
+        meaning: "〜も（多く・大金）",
+        japanese: "彼は100ドルも持っている。",
+        template: "He has {0} {1} {2} 100 dollars.",
+        blanks: ["no", "less", "than"],
+        fullSentence: "He has no less than 100 dollars.",
+        reorderChunks: ["He has", "no less than", "100 dollars."],
+        distractors: [
+          "not less than",
+          "no more than",
+          "not more than"
+        ],
+        note: "no less than は「100ドルを下回らない（＝100ドルも持っている）」という多さへの驚きを表します。"
+      },
+      {
+        id: 15,
+        section: "比較級構文",
+        label: "プリント 16",
+        pattern: "A is no more B than C is (D)",
+        meaning: "CがDでないのと同様に、AはBではない（クジラ構文）",
+        japanese: "馬が魚でないのと同様にクジラは魚ではない。",
+        template: "A whale is {0} {1} a fish {2} a horse is.",
+        blanks: ["no", "more", "than"],
+        fullSentence: "A whale is no more a fish than a horse is.",
+        reorderChunks: ["A whale is", "no more", "a fish", "than", "a horse is."],
+        distractors: [
+          "not more / than",
+          "no less / than",
+          "not less / as"
+        ],
+        note: "有名なクジラ構文！〈A is no more B than C is D〉で「CがDでないのと同じくAはBではない（どちらも否定）」を表します。"
+      },
+      {
+        id: 16,
+        section: "比較級構文",
+        label: "プリント 17",
+        pattern: "否定文, much [still] less ...",
+        meaning: "〜ない、ましてや…ない",
+        japanese: "私は中古のPCを買う余裕はないし、ましてや新品は買えない。",
+        template: "I can't afford to buy a used PC, {0} {1} a new one.",
+        blanks: ["much", "less"],
+        altBlanks: { 0: ["much", "still"] },
+        fullSentence: "I can't afford to buy a used PC, much less a new one.",
+        reorderChunks: ["I can't afford", "to buy a used PC,", "much less", "a new one."],
+        distractors: [
+          "much more",
+          "more or less",
+          "no less than"
+        ],
+        note: "前に否定文が来るときは much [still] less（ましてや〜ない）、肯定文が来るときは much [still] more（ましてや〜だ）を使います。"
+      },
+      {
+        id: 17,
+        section: "比較級構文",
+        label: "プリント 18・19",
+        pattern: "more or less / sooner or later",
+        meaning: "多かれ少なかれ / 遅かれ早かれ",
+        japanese: "彼の話は多かれ少なかれ間違っている。 / 遅かれ早かれ、真実がわかるだろう。",
+        template: "His story is {0} {1} {2} wrong. / {3} {4} {5}, the truth will come out.",
+        blanks: ["more", "or", "less", "Sooner", "or", "later"],
+        fullSentence: "His story is more or less wrong. Sooner or later, the truth will come out.",
+        reorderChunks: ["Sooner", "or", "later,", "the truth", "will come out."],
+        distractors: [
+          "more and less / sooner and later",
+          "most or least / soon or late",
+          "more than less / sooner than later"
+        ],
+        note: "or でつなぐ重要副詞句。more or less（多かれ少なかれ・だいたい）、sooner or later（遅かれ早かれ・そのうち）。"
+      },
+      {
+        id: 18,
+        section: "最上級構文",
+        label: "プリント 最上級19",
+        pattern: "make the most [best] of ...",
+        meaning: "〜を最大限に利用する",
+        japanese: "私たちはこの英語を話す機会を最大限に利用しなければならない。",
+        template: "We must {0} {1} {2} {3} this chance to speak English.",
+        blanks: ["make", "the", "most", "of"],
+        altBlanks: { 2: ["most", "best"] },
+        fullSentence: "We must make the most of this chance to speak English.",
+        reorderChunks: ["We must", "make the most of", "this chance", "to speak English."],
+        distractors: [
+          "make the more of",
+          "take the most for",
+          "do the best in"
+        ],
+        note: "最上級を使った重要熟語。make the most of A ＝ make the best (use) of A で「Aを最大限に活用する」という意味です。"
+      },
+
+      // --- 画像3：Let's Practice（No.19〜35） ---
+      {
+        id: 19,
+        section: "Let's Practice",
+        label: "Practice 1",
+        pattern: "be superior to ...",
+        meaning: "〜よりも優れている",
+        japanese: "この車は他の車よりも優れている。",
+        template: "This car {0} {1} {2} the other cars.",
+        blanks: ["is", "superior", "to"],
+        fullSentence: "This car is superior to the other cars.",
+        reorderChunks: ["This car", "is", "superior to", "the other cars."],
+        distractors: [
+          "is superior than",
+          "is more superior to",
+          "is superior for"
+        ],
+        note: "ラテン語由来の比較表現（superior / inferior / senior / junior）は than ではなく前置詞 to を使います。more をつけないのもポイント！"
+      },
+      {
+        id: 20,
+        section: "Let's Practice",
+        label: "Practice 2",
+        pattern: "the 比較級 of the two",
+        meaning: "2つのうちより〜な方",
+        japanese: "私は2つの新しいモデルのうち、安い方を選んだ。",
+        template: "I chose {0} {1} {2} {3} {4} new models.",
+        blanks: ["the", "cheaper", "of", "the", "two"],
+        fullSentence: "I chose the cheaper of the two new models.",
+        reorderChunks: ["I chose", "the cheaper", "of", "the two", "new models."],
+        distractors: [
+          "cheaper of the two",
+          "the cheapest of the two",
+          "the cheaper than the two"
+        ],
+        note: "2つのものを比べる場合は比較級を使いますが、特定されるため比較級の前に定冠詞 the をつけます。"
+      },
+      {
+        id: 21,
+        section: "Let's Practice",
+        label: "Practice 3",
+        pattern: "同一人物・物の中の比較（the なし最上級）",
+        meaning: "（〜するときが）一番…だ",
+        japanese: "私は旅行の計画を立てているときが一番幸せだ。",
+        template: "I'm {0} {1} when I'm planning a trip.",
+        blanks: ["most", "happy"],
+        altBlanks: { 0: ["most", ""], 1: ["happy", "happiest"] },
+        fullSentence: "I'm most happy when I'm planning a trip.",
+        reorderChunks: ["I'm", "most happy", "when", "I'm planning", "a trip."],
+        distractors: [
+          "the happier",
+          "more happy",
+          "the most happy"
+        ],
+        note: "他人との比較ではなく「同一人物の異なる状態の比較」なので、最上級に原則として the をつけません（I'm happiest ... も可）。"
+      },
+      {
+        id: 22,
+        section: "Let's Practice",
+        label: "Practice 4",
+        pattern: "by far + the 最上級",
+        meaning: "断然いちばん〜",
+        japanese: "ニセコは断然いちばん人気のスキー場だ。",
+        template: "Niseko is {0} {1} the most popular ski resort.",
+        blanks: ["by", "far"],
+        fullSentence: "Niseko is by far the most popular ski resort.",
+        reorderChunks: ["Niseko is", "by far", "the most popular", "ski resort."],
+        distractors: [
+          "very much",
+          "so far",
+          "by all"
+        ],
+        note: "最上級を強調するときは by far や much を使います。very は原級を強調する語なので最上級の前には置けません。"
+      },
+      {
+        id: 23,
+        section: "Let's Practice",
+        label: "Practice 5",
+        pattern: "as good as ...",
+        meaning: "〜も同然だ、ほとんど〜だ",
+        japanese: "この本は新品同様だ。",
+        template: "This book is {0} {1} {2} new.",
+        blanks: ["as", "good", "as"],
+        fullSentence: "This book is as good as new.",
+        reorderChunks: ["This book", "is", "as good as", "new."],
+        distractors: [
+          "as well as",
+          "so good as",
+          "more good than"
+        ],
+        note: "〈as good as 〜〉は「〜も同然だ、〜と同じくらい良い」という意味の慣用表現です。as good as new で「新品同様」。"
+      },
+      {
+        id: 24,
+        section: "Let's Practice",
+        label: "Practice 6",
+        pattern: "比較級 and 比較級",
+        meaning: "だんだん〜なってきている",
+        japanese: "だんだん暑くなってきている。",
+        template: "It's getting {0} {1} {2}.",
+        blanks: ["hotter", "and", "hotter"],
+        fullSentence: "It's getting hotter and hotter.",
+        reorderChunks: ["It's", "getting", "hotter", "and", "hotter."],
+        distractors: [
+          "hotter than hotter",
+          "more and more hot",
+          "hot and hotter"
+        ],
+        note: "hot の比較級は t を重ねて hotter。〈比較級 and 比較級〉で「だんだん〜になっていく」という変化を表します。"
+      },
+      {
+        id: 25,
+        section: "Let's Practice",
+        label: "Practice 7",
+        pattern: "The 比較級 SV, the 比較級 S'V'",
+        meaning: "〜すればするほど、ますます…",
+        japanese: "高く上れば上るほど、ますます景色が美しくなる。",
+        template: "{0} {1} you go, {2} {3} {4} the view becomes.",
+        blanks: ["The", "higher", "the", "more", "beautiful"],
+        fullSentence: "The higher you go, the more beautiful the view becomes.",
+        reorderChunks: ["The higher", "you go,", "the more beautiful", "the view", "becomes."],
+        distractors: [
+          "The high / the beautiful",
+          "The higher / the most beautiful",
+          "Higher / more beautiful"
+        ],
+        note: "beautiful の比較級は more beautiful なので、〈the more beautiful〉のまとまりで the view becomes の前に出ます。"
+      },
+      {
+        id: 26,
+        section: "Let's Practice",
+        label: "Practice 8",
+        pattern: "know better than to do",
+        meaning: "〜するほど愚かではない",
+        japanese: "彼はその噂を信じるほど愚かではない。",
+        template: "He {0} {1} {2} {3} believe the rumor.",
+        blanks: ["knows", "better", "than", "to"],
+        fullSentence: "He knows better than to believe the rumor.",
+        reorderChunks: ["He", "knows better", "than to", "believe", "the rumor."],
+        distractors: [
+          "know better than to",
+          "knows best than to",
+          "is better than to"
+        ],
+        note: "主語が三人称単数現在（He）なので、knows に三単現の s を忘れないようにしましょう！"
+      },
+      {
+        id: 27,
+        section: "Let's Practice",
+        label: "Practice 9",
+        pattern: "more or less",
+        meaning: "多かれ少なかれ、だいたい",
+        japanese: "彼女の話は多かれ少なかれ真実だ。",
+        template: "Her story is {0} {1} {2} true.",
+        blanks: ["more", "or", "less"],
+        fullSentence: "Her story is more or less true.",
+        reorderChunks: ["Her story", "is", "more or less", "true."],
+        distractors: [
+          "more and less",
+          "no more than",
+          "sooner or later"
+        ],
+        note: "more or less は形容詞（true）や動詞を修飾して「多かれ少なかれ、ある程度は」という意味になります。"
+      },
+      {
+        id: 28,
+        section: "Let's Practice",
+        label: "Practice 10",
+        pattern: "no more than ... (= only)",
+        meaning: "たった〜しか…ない",
+        japanese: "トムはたったの10ドルしか持っていない。",
+        template: "Tom has {0} {1} {2} 10 dollars.",
+        blanks: ["no", "more", "than"],
+        fullSentence: "Tom has no more than 10 dollars.",
+        reorderChunks: ["Tom has", "no more than", "10 dollars."],
+        distractors: [
+          "not more than",
+          "no less than",
+          "not less than"
+        ],
+        note: "「たった〜しか（＝ only）」は no more than を使います。"
+      },
+      {
+        id: 29,
+        section: "Let's Practice",
+        label: "Practice 11",
+        pattern: "much + 比較級 + than",
+        meaning: "〜よりもずっと…だ",
+        japanese: "トニーはジョンよりもずっと背が高い。",
+        template: "Tony is {0} {1} {2} John.",
+        blanks: ["much", "taller", "than"],
+        altBlanks: { 0: ["much", "far", "even", "still"] },
+        fullSentence: "Tony is much taller than John.",
+        reorderChunks: ["Tony is", "much", "taller", "than", "John."],
+        distractors: [
+          "very taller than",
+          "more taller than",
+          "much tallest than"
+        ],
+        note: "比較級を強調して「ずっと〜」と言うときは much / far / even / still / a lot を使います。very は使えません！"
+      },
+      {
+        id: 30,
+        section: "Let's Practice",
+        label: "Practice 12",
+        pattern: "less + 原級 + than",
+        meaning: "〜ほど…でない（劣等比較）",
+        japanese: "このドレスはあのドレスほど値段が高くない。",
+        template: "This dress is {0} expensive {1} that one.",
+        blanks: ["less", "than"],
+        fullSentence: "This dress is less expensive than that one.",
+        reorderChunks: ["This dress is", "less expensive", "than", "that one."],
+        distractors: [
+          "least / than",
+          "less / as",
+          "not / than"
+        ],
+        note: "〈less ＋ 原級 ＋ than〉で「〜ほど…でない」を表す劣等比較（＝ not as expensive as that one）です。"
+      },
+      {
+        id: 31,
+        section: "Let's Practice",
+        label: "Practice 13",
+        pattern: "比較級 + than that [those] of ...",
+        meaning: "〜のそれよりも…だ（比較対象の代名詞）",
+        japanese: "サンフランシスコの気候はニューヨークの気候より温暖だ。",
+        template: "The climate of San Francisco is {0} than {1} {2} New York.",
+        blanks: ["milder", "that", "of"],
+        altBlanks: { 0: ["milder", "warmer"] },
+        fullSentence: "The climate of San Francisco is milder than that of New York.",
+        reorderChunks: ["The climate", "of San Francisco", "is milder", "than that of", "New York."],
+        distractors: [
+          "milder / it of",
+          "more mild / those of",
+          "milder / one of"
+        ],
+        note: "「気候」と「都市」を比べるのではなく、「気候」同士を比べるため、前に出た単数名詞 the climate を受ける代名詞 that を使います。"
+      },
+      {
+        id: 32,
+        section: "Let's Practice",
+        label: "Practice 14",
+        pattern: "as many + 複数名詞 + as",
+        meaning: "〜と同じくらいの数の…",
+        japanese: "私は兄と同じくらいの数の本を持っている。",
+        template: "I have {0} {1} {2} {3} my brother.",
+        blanks: ["as", "many", "books", "as"],
+        fullSentence: "I have as many books as my brother.",
+        reorderChunks: ["I have", "as many", "books", "as", "my brother."],
+        distractors: [
+          "as much books as",
+          "so many books than",
+          "many as books as"
+        ],
+        note: "名詞を含んだ同等比較の語順は〈as ＋ many/much ＋ 名詞 ＋ as〉になります。book は可算名詞なので many を使います。"
+      },
+      {
+        id: 33,
+        section: "Let's Practice",
+        label: "Practice 15",
+        pattern: "倍数表現 + as 原級 as",
+        meaning: "〜の…倍の〜だ",
+        japanese: "ブラジルはアルゼンチンの三倍の大きさだ。",
+        template: "Brazil is {0} {1} {2} {3} {4} Argentina.",
+        blanks: ["three", "times", "as", "large", "as"],
+        fullSentence: "Brazil is three times as large as Argentina.",
+        reorderChunks: ["Brazil is", "three times", "as large as", "Argentina."],
+        distractors: [
+          "three times larger as",
+          "as three times large as",
+          "three time as large as"
+        ],
+        note: "倍数表現は必ず〈倍数 ＋ as ＋ 原級 ＋ as〉（または〈倍数 ＋ 比較級 ＋ than〉）の語順になります。2倍は twice、3倍以上は 〜 times です。"
+      },
+      {
+        id: 34,
+        section: "Let's Practice",
+        label: "Practice 16",
+        pattern: "差を表す数量 + 比較級 + than (= 比較級 + than ... + by 差)",
+        meaning: "〜よりも（差）だけ…だ",
+        japanese: "彼女は妹よりも2歳年上だ。",
+        template: "She is {0} {1} {2} {3} her sister. (= She is older than her sister {4} two years.)",
+        blanks: ["two", "years", "older", "than", "by"],
+        fullSentence: "She is two years older than her sister.",
+        reorderChunks: ["She is", "two years", "older", "than", "her sister."],
+        distractors: [
+          "older two years than / for",
+          "by two years older than / in",
+          "two year older than / at"
+        ],
+        note: "比較の差は比較級の直前に置くか、文末に〈by ＋ 差〉を置いて表します。"
+      },
+      {
+        id: 35,
+        section: "Let's Practice",
+        label: "Practice 17",
+        pattern: "one of the 最上級 + 複数名詞",
+        meaning: "最も〜な…のうちの1つ（1人）",
+        japanese: "彼は世界で最も有名な芸術家のうちの一人だ。",
+        template: "He is {0} {1} {2} {3} {4} {5} in the world.",
+        blanks: ["one", "of", "the", "most", "famous", "artists"],
+        fullSentence: "He is one of the most famous artists in the world.",
+        reorderChunks: ["He is", "one of", "the most famous", "artists", "in the world."],
+        distractors: [
+          "one of the most famous artist",
+          "one of most famous artists",
+          "the one of most famous artists"
+        ],
+        note: "〈one of the ＋ 最上級 ＋ 複数名詞〉の後ろは必ず複数名詞（artists）になるのが超重要ポイントです！"
+      }
+    ];
+  </script>
+  <style>
+    :root {
+      --bg-app: #f7fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2f7;
+      --bg-hover: #f1f5f9;
+      --bg-accent-soft: #ebf8ff;
+      --border-color: #e2e8f0;
+      --border-focus: #3182ce;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --primary: #2b6cb0;
+      --primary-hover: #2c5282;
+      --primary-text: #ffffff;
+      --badge-bg: #edf2f7;
+      --badge-text: #2d3748;
+      --badge-accent-bg: #ebf8ff;
+      --badge-accent-text: #2b6cb0;
+      --badge-purple-bg: #faf5ff;
+      --badge-purple-text: #6b46c1;
+      --success-bg: #f0fff4;
+      --success-border: #38a169;
+      --success-text: #22543d;
+      --danger-bg: #fff5f5;
+      --danger-border: #e53e3e;
+      --danger-text: #742a2a;
+      --warning-bg: #fffff0;
+      --warning-border: #d69e2e;
+      --warning-text: #744210;
+      --kbd-bg: #edf2f7;
+      --kbd-border: #cbd5e0;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #171923;
+      --bg-surface: #1a202c;
+      --bg-subtle: #2d3748;
+      --bg-hover: #2d3748;
+      --bg-accent-soft: rgba(66, 153, 225, 0.16);
+      --border-color: #2d3748;
+      --border-focus: #63b3ed;
+      --text-primary: #f7fafc;
+      --text-secondary: #cbd5e0;
+      --text-muted: #a0aec0;
+      --primary: #4299e1;
+      --primary-hover: #63b3ed;
+      --primary-text: #1a202c;
+      --badge-bg: #2d3748;
+      --badge-text: #e2e8f0;
+      --badge-accent-bg: rgba(66, 153, 225, 0.2);
+      --badge-accent-text: #90cdf4;
+      --badge-purple-bg: rgba(159, 122, 234, 0.2);
+      --badge-purple-text: #d6bcfa;
+      --success-bg: rgba(56, 161, 105, 0.18);
+      --success-border: #48bb78;
+      --success-text: #9ae6b4;
+      --danger-bg: rgba(229, 62, 62, 0.18);
+      --danger-border: #f56565;
+      --danger-text: #feb2b2;
+      --warning-bg: rgba(214, 158, 46, 0.18);
+      --warning-border: #ecc94b;
+      --warning-text: #faf089;
+      --kbd-bg: #2d3748;
+      --kbd-border: #4a5568;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .brand-nav-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .brand-nav-btn.active {
+      color: var(--text-primary);
+      font-weight: 700;
+      background-color: var(--bg-subtle);
+    }
+
+    .brand-sep {
+      color: var(--text-muted);
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 800px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 56px;
+      flex: 1;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+
+    @media (max-width: 540px) {
+      main {
+        margin: 14px auto;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .brand-nav-btn {
+        font-size: 14px;
+        padding: 4px 7px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Badges & Kbd */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .badge-accent {
+      background-color: var(--badge-accent-bg);
+      color: var(--badge-accent-text);
+    }
+
+    .badge-purple {
+      background-color: var(--badge-purple-bg);
+      color: var(--badge-purple-text);
+    }
+
+    .badge-pos {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .badge-weak {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Setup Screen */
+    .setup-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .setup-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .registered-box {
+      background-color: var(--bg-accent-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .registered-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .registered-ranges {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .registered-ranges:hover {
+      border-color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .text-input:focus {
+      border-color: var(--border-focus);
+    }
+
+    .range-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-focus);
+    }
+
+    .segment-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .segment-btn {
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .segment-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .segment-btn.active {
+      background-color: var(--bg-accent-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .segment-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Preset Section */
+    .preset-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .preset-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .preset-sublabel {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .preset-create-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-name-input {
+      flex: 1;
+      padding: 9px 16px;
+      font-size: 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 9999px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .preset-name-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+
+    .preset-save-btn {
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .preset-save-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-focus);
+    }
+
+    .preset-list {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .preset-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      gap: 12px;
+      transition: background-color 0.15s;
+    }
+
+    .preset-item:not(:last-child) {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .preset-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .preset-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .preset-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preset-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .preset-load-btn {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .preset-load-btn:hover {
+      background-color: var(--bg-accent-soft);
+      color: var(--primary);
+    }
+
+    .preset-delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .preset-delete-btn:hover {
+      background-color: var(--danger-bg);
+      color: var(--danger-border);
+    }
+
+    .preset-delete-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .error-msg {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Quiz Screen */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-mode-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--bg-subtle);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 9999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .question-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .prompt-display {
+      margin-bottom: 20px;
+    }
+
+    .prompt-japanese {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .sentence-box {
+      padding: 16px 18px;
+      background-color: var(--bg-subtle);
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.9;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .blank-pill {
+      display: inline-block;
+      min-width: 72px;
+      text-align: center;
+      padding: 0 10px;
+      margin: 0 3px;
+      border-bottom: 2.5px solid var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+      background-color: var(--bg-surface);
+      border-radius: 4px 4px 0 0;
+    }
+
+    /* 4-Choice UI */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.12s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+      border-color: var(--border-focus);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .choice-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .choice-text {
+      flex: 1;
+    }
+
+    /* Reorder (語順整序) UI */
+    .reorder-area {
+      margin-bottom: 20px;
+    }
+
+    .reorder-answer-zone {
+      min-height: 68px;
+      padding: 12px 14px;
+      border: 2px dashed var(--border-focus);
+      border-radius: 10px;
+      background-color: var(--bg-accent-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      transition: all 0.15s;
+    }
+
+    .reorder-answer-zone.is-correct {
+      border-style: solid;
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+    }
+
+    .reorder-answer-zone.is-wrong {
+      border-style: solid;
+      border-color: var(--danger-border);
+      background-color: var(--danger-bg);
+    }
+
+    .reorder-placeholder {
+      font-size: 13px;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .reorder-pool-zone {
+      min-height: 60px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .word-tile {
+      padding: 8px 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      border-bottom-width: 3px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s, border-color 0.12s, background-color 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-tile:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .word-tile:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .word-tile:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .word-tile-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .reorder-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reorder-sub-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Blank Typing UI */
+    .typing-area {
+      margin-bottom: 20px;
+    }
+
+    .typing-sentence {
+      padding: 18px 16px;
+      background-color: var(--bg-subtle);
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 2.3;
+      margin-bottom: 12px;
+    }
+
+    .blank-input {
+      width: 115px;
+      padding: 3px 8px;
+      margin: 0 3px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: center;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-focus);
+      border-radius: 6px;
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .blank-input:focus {
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .typing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .word-bank-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .word-bank-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .bank-chip {
+      padding: 4px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .bank-chip:hover {
+      border-color: var(--primary);
+      background-color: var(--bg-accent-soft);
+    }
+
+    /* Explanation Panel */
+    .explanation-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .explanation-pattern {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+
+    .explanation-meaning {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .explanation-sentence-box {
+      background-color: var(--bg-surface);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .explanation-en {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .explanation-ja {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .explanation-note {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      background-color: var(--warning-bg);
+      border-left: 3px solid var(--warning-border);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .highlight-target {
+      color: var(--primary);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* Quiz Footer */
+    .quiz-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .quiz-actions .btn {
+      flex: 1;
+    }
+
+    .shortcut-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .shortcut-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .result-score {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .result-rate {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    .result-item {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .result-item.is-correct {
+      border-left: 4px solid var(--success-border);
+    }
+
+    .result-item.is-wrong {
+      border-left: 4px solid var(--danger-border);
+    }
+
+    .result-word-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .result-word-meaning {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .result-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Reference / List View */
+    .dict-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .dict-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .dict-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .dict-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dict-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .redsheet-toggle-btn {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .redsheet-toggle-btn.active {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .dict-jump-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dict-jump-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 6px 30px 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .dict-jump-arrow {
+      position: absolute;
+      right: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .dict-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dict-entry {
+      padding: 20px 4px;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 72px;
+    }
+
+    .dict-entry:first-child {
+      padding-top: 6px;
+    }
+
+    .dict-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .dict-entry-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .dict-pattern {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .dict-meaning {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .dict-examples {
+      background-color: var(--bg-subtle);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .dict-example-en {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .dict-example-ja {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .dict-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Redsheet mask */
+    .redsheet-mask {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background-color: var(--danger-border);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .redsheet-mask.revealed {
+      background-color: var(--bg-accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .modal-title-trigger {
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .settings-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .developer-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .prompt-box {
+      width: 100%;
+      height: 200px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      resize: vertical;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--success-border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <button type="button" class="brand-nav-btn active" id="btn-home">構文演習</button>
+        <span class="brand-sep">/</span>
+        <button type="button" class="brand-nav-btn" id="btn-dict">構文一覧</button>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="カラーモード切り替え" title="カラーモード切り替え">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.4,13.7C20.6,13.9,19.8,14,19,14c-5,0-9-4-9-9c0-0.8,0.1-1.6,0.3-2.4c0.1-0.3,0-0.7-0.3-1 c-0.3-0.3-0.6-0.4-1-0.3C4.3,2.7,1,7.1,1,12c0,6.1,4.9,11,11,11c4.9,0,9.3-3.3,10.6-8.1c0.1-0.3,0-0.7-0.3-1 C22.1,13.7,21.7,13.6,21.4,13.7z"></path>
+          </svg>
+          <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="設定" title="設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 問題範囲設定画面 -->
+    <section id="view-setup" class="card">
+      <h1 class="setup-title">比較級・最上級 構文トレーニング</h1>
+      <p class="setup-desc">プリント範囲の重要構文・並べ替え・穴埋め演習を自由に組み合わせて学習できます。</p>
+
+      <div class="registered-box">
+        <div>
+          <div class="registered-label">収録されている問題番号</div>
+          <div class="form-hint" id="registered-count">計 35 問（1〜18: 重要構文編 / 19〜35: Let's Practice）</div>
+        </div>
+        <button type="button" class="registered-ranges" id="registered-ranges-display" title="クリックで全範囲を入力">[1~35]</button>
+      </div>
+
+      <div id="setup-error" class="error-msg hidden"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-range">出題範囲（問題番号）</label>
+        <input type="text" id="input-range" class="text-input" placeholder="例: 1~18 または 19~35" />
+        <div class="range-presets">
+          <button type="button" class="chip-btn" id="btn-range-all">全範囲 (1~35)</button>
+          <button type="button" class="chip-btn" id="btn-range-part1">重要構文編 (1~18)</button>
+          <button type="button" class="chip-btn" id="btn-range-part2">Let's Practice (19~35)</button>
+          <button type="button" class="chip-btn" id="btn-range-weak">苦手問題のみ (<span id="weak-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">出題形式</label>
+        <div class="segment-group" id="mode-group">
+          <button type="button" class="segment-btn active" data-value="mix">
+            <span>ミックス演習</span>
+            <span class="segment-sub">4択＋並べ替え＋穴埋め</span>
+          </button>
+          <button type="button" class="segment-btn" data-value="choice">
+            <span>構文4択クイズ</span>
+            <span class="segment-sub">適切な英語構文を選択</span>
+          </button>
+          <button type="button" class="segment-btn" data-value="reorder">
+            <span>並べ替え（語順整序）</span>
+            <span class="segment-sub">単語を並べて英作文</span>
+          </button>
+          <button type="button" class="segment-btn" data-value="typing">
+            <span>穴埋め入力</span>
+            <span class="segment-sub">プリント空欄の書き取り</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">問題数</label>
+        <div class="segment-group" id="count-group">
+          <button type="button" class="segment-btn" data-value="5">5問</button>
+          <button type="button" class="segment-btn active" data-value="10">10問</button>
+          <button type="button" class="segment-btn" data-value="20">20問</button>
+          <button type="button" class="segment-btn" data-value="all">範囲内の全問</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">出題順</label>
+        <div class="segment-group" id="order-group">
+          <button type="button" class="segment-btn active" data-value="random">ランダム</button>
+          <button type="button" class="segment-btn" data-value="asc">番号順</button>
+        </div>
+      </div>
+
+      <!-- プリセット機能 -->
+      <div class="form-group preset-section">
+        <h2 class="preset-heading">プリセット</h2>
+        <label class="preset-sublabel" for="input-preset-name">名前（省略できます）</label>
+        <div class="preset-create-row">
+          <input type="text" id="input-preset-name" class="preset-name-input" placeholder="プリセット1" />
+          <button type="button" id="btn-save-preset" class="preset-save-btn">いまの設定を保存</button>
+        </div>
+        <div id="preset-list" class="preset-list hidden"></div>
+      </div>
+
+      <button type="button" id="btn-start" class="btn btn-primary btn-full">演習を開始する</button>
+    </section>
+
+    <!-- 2. クイズ解答画面 -->
+    <section id="view-quiz" class="card hidden">
+      <div class="quiz-top">
+        <div class="quiz-top-left">
+          <span class="badge" id="quiz-progress-badge">1 / 10</span>
+          <span class="quiz-mode-label" id="quiz-mode-badge">構文4択クイズ</span>
+        </div>
+        <span class="badge badge-accent" id="quiz-score-badge">正解: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quiz-progress-bar" style="width: 10%;"></div>
+      </div>
+
+      <div class="prompt-display">
+        <div class="question-meta">
+          <span class="question-label">Question</span>
+          <span class="badge badge-accent" id="q-id-badge">No.1</span>
+          <span class="badge badge-purple" id="q-section-badge">比較級構文</span>
+          <span class="badge badge-pos" id="q-label-badge">プリント 4</span>
+        </div>
+        <h2 class="prompt-japanese" id="q-japanese">私の犬はますます太ってきている。</h2>
+
+        <!-- 4択用の英文テンプレート表示 -->
+        <div id="q-sentence-box" class="sentence-box hidden"></div>
+      </div>
+
+      <!-- A. 4択モードコンテナ -->
+      <div id="mode-choice-area" class="choices-list hidden"></div>
+
+      <!-- B. 並べ替え（語順整序）モードコンテナ -->
+      <div id="mode-reorder-area" class="reorder-area hidden">
+        <div id="reorder-answer-zone" class="reorder-answer-zone">
+          <span class="reorder-placeholder">下の単語をタップして正しい語順に並べてください</span>
+        </div>
+        <div id="reorder-pool-zone" class="reorder-pool-zone"></div>
+        <div class="reorder-controls">
+          <div class="reorder-sub-btns">
+            <button type="button" id="btn-reorder-undo" class="btn btn-ghost btn-sm">1つ戻す</button>
+            <button type="button" id="btn-reorder-reset" class="btn btn-ghost btn-sm">クリア</button>
+            <button type="button" id="btn-reorder-hint" class="btn btn-ghost btn-sm">ヒント（最初の1つ）</button>
+          </div>
+          <button type="button" id="btn-reorder-submit" class="btn btn-primary btn-sm">解答を確定</button>
+        </div>
+      </div>
+
+      <!-- C. 穴埋め入力モードコンテナ -->
+      <div id="mode-typing-area" class="typing-area hidden">
+        <div id="typing-sentence-box" class="typing-sentence"></div>
+        <div class="typing-controls">
+          <button type="button" id="btn-toggle-bank" class="btn btn-ghost btn-sm">語群ヒントを表示</button>
+          <button type="button" id="btn-typing-submit" class="btn btn-primary btn-sm">答え合わせ</button>
+        </div>
+        <div id="word-bank-box" class="word-bank-box hidden"></div>
+      </div>
+
+      <!-- 解説パネル -->
+      <div id="explanation-panel" class="explanation-box hidden">
+        <div class="explanation-header">
+          <span class="explanation-pattern" id="exp-pattern"></span>
+          <span class="badge" id="exp-result-badge"></span>
+        </div>
+        <div class="explanation-meaning" id="exp-meaning"></div>
+        <div class="explanation-sentence-box">
+          <div class="explanation-en" id="exp-en"></div>
+          <div class="explanation-ja" id="exp-ja"></div>
+        </div>
+        <div class="explanation-note" id="exp-note"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="button" id="btn-dont-know" class="btn btn-ghost">わからない（答えを見る）</button>
+        <button type="button" id="btn-next" class="btn btn-primary" disabled>次へ</button>
+      </div>
+
+      <div class="shortcut-bar" id="shortcut-bar">
+        <div class="shortcut-item"><kbd>Enter</kbd><span>確定 / 進む</span></div>
+        <div class="shortcut-item"><kbd>1</kbd><span>〜</span><kbd>4</kbd><span>選択</span></div>
+      </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="view-result" class="card hidden">
+      <div class="result-hero">
+        <div class="result-score" id="res-score">8 / 10</div>
+        <div class="result-rate" id="res-rate">正答率 80%</div>
+      </div>
+
+      <div class="result-list" id="res-list"></div>
+
+      <div class="result-btns">
+        <button type="button" id="btn-retry-wrong" class="btn btn-primary btn-full hidden">間違えた問題だけ復習する</button>
+        <button type="button" id="btn-retry-same" class="btn btn-secondary btn-full">同じ設定でもう一度</button>
+        <button type="button" id="btn-back-setup" class="btn btn-ghost btn-full">出題設定に戻る</button>
+      </div>
+    </section>
+
+    <!-- 4. 構文一覧（リファレンス＆赤シート）画面 -->
+    <section id="view-dict" class="card hidden">
+      <div class="dict-header">
+        <div class="dict-title-group">
+          <h1 class="dict-title">構文一覧</h1>
+          <span class="dict-count" id="dict-total-count">全 35 問</span>
+        </div>
+        <div class="dict-controls">
+          <button type="button" id="btn-toggle-redsheet" class="redsheet-toggle-btn">赤シート暗記: OFF</button>
+          <div id="dict-jump-wrap" class="dict-jump-select-wrap">
+            <select id="dict-jump-select" class="dict-jump-select" aria-label="番号へ移動"></select>
+            <svg class="dict-jump-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="dict-list" class="dict-list"></div>
+    </section>
+  </main>
+
+  <!-- 設定モーダル -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title"><span id="settings-title-trigger" class="modal-title-trigger">設定</span></h2>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="settings-section-title">学習履歴・苦手問題の管理</div>
+          <p class="settings-desc">ブラウザに保存されている苦手問題リスト（現在 <strong id="modal-weak-count">0</strong> 問）を初期化します。</p>
+          <button type="button" id="btn-clear-weak" class="btn btn-ghost" style="padding: 7px 14px; font-size: 13px;">
+            苦手問題リストをリセット
+          </button>
+        </div>
+
+        <!-- デフォルト非表示（「設定」の文字タップで表示） -->
+        <div id="developer-settings-container" class="developer-sections hidden">
+          <div>
+            <div class="settings-section-title">追加プリント用 AIデータ生成プロンプト</div>
+            <p class="settings-desc">
+              別の英語プリントの写真から問題データを追加したい場合は、下のプロンプトをコピーして画像と一緒に送信してください。
+            </p>
+            <textarea id="ai-prompt-textarea" class="prompt-box" readonly></textarea>
+            <div class="copy-row">
+              <span id="copy-feedback" class="copy-feedback"></span>
+              <button type="button" id="btn-copy-prompt" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">
+                プロンプトをコピー
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // AIプロンプトテンプレート
+    // =========================================================================
+    const AI_GENERATION_PROMPT = `添付した英語構文プリントの画像から問題を読み取り、以下のJavaScript配列要素の形式で出力してください。
+
+【出力フォーマット例】
+  {
+    id: 36,
+    section: "比較級構文",
+    label: "追加プリント 1",
+    pattern: "比較級 and 比較級",
+    meaning: "ますます〜",
+    japanese: "私の犬はますます太ってきている。",
+    template: "My dog is {0} {1} {2} {3}.",
+    blanks: ["getting", "fatter", "and", "fatter"],
+    fullSentence: "My dog is getting fatter and fatter.",
+    reorderChunks: ["My dog", "is getting", "fatter", "and", "fatter."],
+    distractors: ["getting fatter than fatter", "getting more fat and fat", "getting fat and fatter"],
+    note: "文法ポイントの解説文"
+  },`;
+
+    // =========================================================================
+    // ストレージ・状態管理
+    // =========================================================================
+    const STORAGE_WEAK_KEY = "eng_comp_weak_ids_v1";
+    const STORAGE_THEME_KEY = "eng_comp_theme_v1";
+    const STORAGE_PRESETS_KEY = "eng_comp_presets_v1";
+
+    const allQuestions = [...GRAMMAR_DATABASE].sort((a, b) => a.id - b.id);
+
+    let selectedMode = "mix";
+    let selectedCount = "10";
+    let selectedOrder = "random";
+    let onlyWeakMode = false;
+    let redsheetEnabled = false;
+
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let resultsLog = [];
+
+    // 並べ替え用状態
+    let reorderPool = [];
+    let reorderSelected = [];
+
+    // DOM Elements
+    const viewSetup = document.getElementById("view-setup");
+    const viewQuiz = document.getElementById("view-quiz");
+    const viewResult = document.getElementById("view-result");
+    const viewDict = document.getElementById("view-dict");
+
+    const btnHome = document.getElementById("btn-home");
+    const btnDict = document.getElementById("btn-dict");
+
+    const inputRange = document.getElementById("input-range");
+    const setupError = document.getElementById("setup-error");
+    const registeredDisplay = document.getElementById("registered-ranges-display");
+    const registeredCount = document.getElementById("registered-count");
+
+    // =========================================================================
+    // ユーティリティ関数
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatAvailableRanges(items) {
+      if (!items.length) return "[]";
+      const ids = items.map(w => w.id);
+      const ranges = [];
+      let start = ids[0];
+      let prev = ids[0];
+      for (let i = 1; i < ids.length; i++) {
+        if (ids[i] === prev + 1) {
+          prev = ids[i];
+        } else {
+          ranges.push(start === prev ? `${start}` : `${start}~${prev}`);
+          start = ids[i];
+          prev = ids[i];
+        }
+      }
+      ranges.push(start === prev ? `${start}` : `${start}~${prev}`);
+      return `[${ranges.join(", ")}]`;
+    }
+
+    function filterByRange(rangeStr, pool) {
+      const cleaned = (rangeStr || "").replace(/[\[\]【】]/g, "").trim();
+      if (!cleaned) return [...pool];
+
+      const segments = cleaned.split(/[,、\s]+/).filter(Boolean);
+      const intervals = [];
+
+      for (const seg of segments) {
+        const normalized = seg.replace(/[〜～\-－―]/g, "~");
+        if (normalized.includes("~")) {
+          const parts = normalized.split("~");
+          const s = parseInt(parts[0], 10);
+          const e = parseInt(parts[1], 10);
+          if (!Number.isNaN(s) && !Number.isNaN(e)) {
+            intervals.push([Math.min(s, e), Math.max(s, e)]);
+          } else if (!Number.isNaN(s)) {
+            intervals.push([s, Infinity]);
+          } else if (!Number.isNaN(e)) {
+            intervals.push([0, e]);
+          }
+        } else {
+          const single = parseInt(normalized, 10);
+          if (!Number.isNaN(single)) {
+            intervals.push([single, single]);
+          }
+        }
+      }
+
+      if (intervals.length === 0) return null;
+      return pool.filter(item =>
+        intervals.some(([min, max]) => item.id >= min && item.id <= max)
+      );
+    }
+
+    function getWeakIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_WEAK_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveWeakIds(set) {
+      try {
+        localStorage.setItem(STORAGE_WEAK_KEY, JSON.stringify(Array.from(set)));
+      } catch {}
+      updateWeakBadges();
+    }
+
+    function updateWeakBadges() {
+      const count = getWeakIds().size;
+      document.getElementById("weak-count").textContent = count;
+      document.getElementById("modal-weak-count").textContent = count;
+    }
+
+    // テンプレート文字列から空欄付きHTMLを生成（4択クイズ用）
+    function renderTemplateWithBlanks(qObj, filledValues = null) {
+      let html = escapeHtml(qObj.template);
+      qObj.blanks.forEach((ans, idx) => {
+        const val = filledValues ? filledValues[idx] : "（     ）";
+        html = html.replace(`{${idx}}`, `<span class="blank-pill">${escapeHtml(val)}</span>`);
+      });
+      return html;
+    }
+
+    // 正解箇所をハイライトした完成英文HTML
+    function renderHighlightedSentence(qObj) {
+      let html = escapeHtml(qObj.template);
+      qObj.blanks.forEach((ans, idx) => {
+        const display = ans === "" ? "（無冠詞）" : ans;
+        html = html.replace(`{${idx}}`, `<span class="highlight-target">${escapeHtml(display)}</span>`);
+      });
+      return html;
+    }
+
+    // =========================================================================
+    // 初期化 & テーマ設定
+    // =========================================================================
+    function refreshSetupUI() {
+      const rangeText = formatAvailableRanges(allQuestions);
+      registeredDisplay.textContent = rangeText;
+      registeredCount.textContent = `計 ${allQuestions.length} 問（1〜18: 重要構文編 / 19〜35: Let's Practice）`;
+      if (!inputRange.value) {
+        inputRange.value = "1~35";
+      }
+      updateWeakBadges();
+      renderPresets();
+      document.getElementById("ai-prompt-textarea").value = AI_GENERATION_PROMPT;
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      document.getElementById("icon-moon").classList.toggle("hidden", isDark);
+      document.getElementById("icon-sun").classList.toggle("hidden", !isDark);
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, theme);
+      } catch {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem(STORAGE_THEME_KEY); } catch { return null; }
+    })();
+    if (savedTheme) applyTheme(savedTheme);
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // =========================================================================
+    // セグメントボタン & 範囲プリセット
+    // =========================================================================
+    function setSegmentValue(groupId, value) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll(".segment-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.value === value);
+      });
+    }
+
+    function bindSegmentGroup(groupId, onChange) {
+      const group = document.getElementById(groupId);
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".segment-btn");
+        if (!btn) return;
+        group.querySelectorAll(".segment-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        onChange(btn.dataset.value);
+      });
+    }
+
+    bindSegmentGroup("mode-group", val => { selectedMode = val; });
+    bindSegmentGroup("count-group", val => { selectedCount = val; });
+    bindSegmentGroup("order-group", val => { selectedOrder = val; });
+
+    function setRangeValue(val) {
+      onlyWeakMode = false;
+      inputRange.value = val;
+      setupError.classList.add("hidden");
+    }
+
+    registeredDisplay.addEventListener("click", () => setRangeValue("1~35"));
+    document.getElementById("btn-range-all").addEventListener("click", () => setRangeValue("1~35"));
+    document.getElementById("btn-range-part1").addEventListener("click", () => setRangeValue("1~18"));
+    document.getElementById("btn-range-part2").addEventListener("click", () => setRangeValue("19~35"));
+
+    document.getElementById("btn-range-weak").addEventListener("click", () => {
+      const weak = getWeakIds();
+      if (weak.size === 0) {
+        setupError.textContent = "現在登録されている苦手問題はありません。";
+        setupError.classList.remove("hidden");
+        return;
+      }
+      onlyWeakMode = true;
+      const weakItems = allQuestions.filter(w => weak.has(w.id));
+      inputRange.value = formatAvailableRanges(weakItems).replace(/^\[|\]$/g, "");
+      setupError.classList.add("hidden");
+    });
+
+    inputRange.addEventListener("input", () => {
+      onlyWeakMode = false;
+    });
+
+    // =========================================================================
+    // プリセット管理ロジック
+    // =========================================================================
+    const MODE_LABELS = {
+      mix: "ミックス演習",
+      choice: "構文4択クイズ",
+      reorder: "並べ替え（語順整序）",
+      typing: "穴埋め入力"
+    };
+
+    const COUNT_LABELS = {
+      "5": "5問",
+      "10": "10問",
+      "20": "20問",
+      "all": "全問"
+    };
+
+    const ORDER_LABELS = {
+      random: "ランダム",
+      asc: "番号順"
+    };
+
+    function getPresets() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PRESETS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePresets(list) {
+      try {
+        localStorage.setItem(STORAGE_PRESETS_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function getNextDefaultPresetName(presets) {
+      let maxNum = 0;
+      for (const p of presets) {
+        const m = String(p.name || "").match(/^プリセット(\d+)$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      }
+      return `プリセット${maxNum + 1}`;
+    }
+
+    function renderPresets() {
+      const presets = getPresets();
+      const inputName = document.getElementById("input-preset-name");
+      const listEl = document.getElementById("preset-list");
+
+      inputName.placeholder = getNextDefaultPresetName(presets);
+
+      if (presets.length === 0) {
+        listEl.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      listEl.classList.remove("hidden");
+      listEl.innerHTML = "";
+
+      presets.forEach(preset => {
+        const item = document.createElement("div");
+        item.className = "preset-item";
+
+        const info = document.createElement("div");
+        info.className = "preset-item-info";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "preset-item-name";
+        nameEl.textContent = preset.name;
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "preset-item-meta";
+        const rangeLabel = preset.onlyWeakMode
+          ? "苦手問題のみ"
+          : (preset.range ? `範囲: ${preset.range}` : "全範囲");
+        metaEl.textContent = `${rangeLabel} / ${MODE_LABELS[preset.mode] || preset.mode} / ${COUNT_LABELS[preset.count] || preset.count} / ${ORDER_LABELS[preset.order] || preset.order}`;
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const actions = document.createElement("div");
+        actions.className = "preset-item-actions";
+
+        const loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.className = "preset-load-btn";
+        loadBtn.textContent = "読み込む";
+        loadBtn.addEventListener("click", () => applyPreset(preset));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "preset-delete-btn";
+        delBtn.setAttribute("aria-label", `${preset.name}を削除`);
+        delBtn.title = "削除";
+        delBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        `;
+        delBtn.addEventListener("click", () => deletePreset(preset.id));
+
+        actions.appendChild(loadBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(info);
+        item.appendChild(actions);
+        listEl.appendChild(item);
+      });
+    }
+
+    function saveCurrentAsPreset() {
+      const presets = getPresets();
+      const inputName = document.getElementById("input-preset-name");
+      const rawName = inputName.value.trim();
+      const name = rawName || getNextDefaultPresetName(presets);
+
+      presets.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name,
+        range: inputRange.value.trim(),
+        onlyWeakMode,
+        mode: selectedMode,
+        count: selectedCount,
+        order: selectedOrder
+      });
+      savePresets(presets);
+      inputName.value = "";
+      renderPresets();
+    }
+
+    function applyPreset(preset) {
+      setupError.classList.add("hidden");
+      onlyWeakMode = Boolean(preset.onlyWeakMode);
+
+      if (onlyWeakMode) {
+        const weak = getWeakIds();
+        const weakItems = allQuestions.filter(w => weak.has(w.id));
+        inputRange.value = weakItems.length > 0
+          ? formatAvailableRanges(weakItems).replace(/^\[|\]$/g, "")
+          : (preset.range || "");
+      } else {
+        inputRange.value = preset.range || "";
+      }
+
+      if (preset.mode) {
+        selectedMode = preset.mode;
+        setSegmentValue("mode-group", selectedMode);
+      }
+      if (preset.count) {
+        selectedCount = preset.count;
+        setSegmentValue("count-group", selectedCount);
+      }
+      if (preset.order) {
+        selectedOrder = preset.order;
+        setSegmentValue("order-group", selectedOrder);
+      }
+    }
+
+    function deletePreset(presetId) {
+      savePresets(getPresets().filter(p => p.id !== presetId));
+      renderPresets();
+    }
+
+    document.getElementById("btn-save-preset").addEventListener("click", saveCurrentAsPreset);
+    document.getElementById("input-preset-name").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        saveCurrentAsPreset();
+      }
+    });
+
+    // =========================================================================
+    // 問題生成・出題ロジック
+    // =========================================================================
+    function buildQuestion(qObj, mode) {
+      let actualType = mode;
+      if (mode === "mix") {
+        const types = ["choice", "reorder", "typing"];
+        actualType = types[Math.floor(Math.random() * types.length)];
+      }
+
+      if (actualType === "choice") {
+        const correctStr = qObj.blanks.filter(b => b !== "").join(" ");
+        const distractors = shuffle([...(qObj.distractors || [])]).slice(0, 3);
+        const choices = shuffle([
+          { text: correctStr, isCorrect: true },
+          ...distractors.map(d => ({ text: d, isCorrect: false }))
+        ]);
+        return { qObj, type: "choice", choices };
+      }
+
+      if (actualType === "reorder") {
+        const chunks = [...qObj.reorderChunks];
+        let shuffledChunks = shuffle(chunks);
+        // 最初から正解順になってしまった場合は再シャッフル
+        if (shuffledChunks.join("|") === chunks.join("|") && chunks.length > 1) {
+          shuffledChunks = [...chunks].reverse();
+        }
+        return { qObj, type: "reorder", correctChunks: chunks, initialPool: shuffledChunks };
+      }
+
+      // typing
+      const bankWords = shuffle(qObj.blanks.filter(b => b !== ""));
+      return { qObj, type: "typing", bankWords };
+    }
+
+    function startQuiz(customList = null) {
+      setupError.classList.add("hidden");
+      let pool = customList;
+
+      if (!pool) {
+        pool = filterByRange(inputRange.value, allQuestions);
+        if (pool === null) {
+          setupError.textContent = "範囲の形式が正しくありません。「1~18」や「1~18, 25~35」のように入力してください。";
+          setupError.classList.remove("hidden");
+          return;
+        }
+        if (onlyWeakMode) {
+          const weak = getWeakIds();
+          pool = pool.filter(w => weak.has(w.id));
+        }
+      }
+
+      if (pool.length === 0) {
+        setupError.textContent = "指定された範囲に該当する問題が見つかりませんでした。";
+        setupError.classList.remove("hidden");
+        return;
+      }
+
+      let ordered = selectedOrder === "random" ? shuffle(pool) : [...pool].sort((a, b) => a.id - b.id);
+      if (!customList && selectedCount !== "all") {
+        const limit = parseInt(selectedCount, 10);
+        if (!Number.isNaN(limit)) {
+          ordered = ordered.slice(0, limit);
+        }
+      }
+
+      quizQuestions = ordered.map(q => buildQuestion(q, selectedMode));
+      currentIndex = 0;
+      score = 0;
+      resultsLog = [];
+
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function showView(name) {
+      viewSetup.classList.toggle("hidden", name !== "setup");
+      viewQuiz.classList.toggle("hidden", name !== "quiz");
+      viewResult.classList.toggle("hidden", name !== "result");
+      viewDict.classList.toggle("hidden", name !== "dict");
+
+      btnHome.classList.toggle("active", name !== "dict");
+      btnDict.classList.toggle("active", name === "dict");
+    }
+
+    // =========================================================================
+    // 問題描画・解答処理
+    // =========================================================================
+    function renderQuestion() {
+      answered = false;
+      const item = quizQuestions[currentIndex];
+      const q = item.qObj;
+      const total = quizQuestions.length;
+
+      document.getElementById("quiz-progress-badge").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("quiz-mode-badge").textContent = MODE_LABELS[item.type];
+      document.getElementById("quiz-score-badge").textContent = `正解: ${score}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById("q-id-badge").textContent = `No.${q.id}`;
+      document.getElementById("q-section-badge").textContent = q.section;
+      document.getElementById("q-label-badge").textContent = q.label;
+      document.getElementById("q-japanese").textContent = q.japanese;
+
+      // 全モードエリア一旦非表示
+      const sentenceBox = document.getElementById("q-sentence-box");
+      const choiceArea = document.getElementById("mode-choice-area");
+      const reorderArea = document.getElementById("mode-reorder-area");
+      const typingArea = document.getElementById("mode-typing-area");
+      const shortcutBar = document.getElementById("shortcut-bar");
+
+      sentenceBox.classList.add("hidden");
+      choiceArea.classList.add("hidden");
+      reorderArea.classList.add("hidden");
+      typingArea.classList.add("hidden");
+
+      if (item.type === "choice") {
+        sentenceBox.classList.remove("hidden");
+        sentenceBox.innerHTML = renderTemplateWithBlanks(q);
+
+        choiceArea.classList.remove("hidden");
+        choiceArea.innerHTML = "";
+        item.choices.forEach((choice, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.innerHTML = `<kbd>${idx + 1}</kbd><span class="choice-text"></span>`;
+          btn.querySelector(".choice-text").textContent = choice.text;
+          btn.addEventListener("click", () => finalizeChoiceAnswer(idx));
+          choiceArea.appendChild(btn);
+        });
+
+        shortcutBar.innerHTML = `
+          <div class="shortcut-item"><kbd>1</kbd><span>〜</span><kbd>4</kbd><span>選択肢を選ぶ</span></div>
+          <div class="shortcut-item"><kbd>Enter</kbd><span>次へ進む</span></div>
+        `;
+      } else if (item.type === "reorder") {
+        reorderArea.classList.remove("hidden");
+        reorderPool = item.initialPool.map((text, idx) => ({ id: idx, text }));
+        reorderSelected = [];
+        const answerZone = document.getElementById("reorder-answer-zone");
+        answerZone.className = "reorder-answer-zone";
+        document.getElementById("btn-reorder-undo").disabled = false;
+        document.getElementById("btn-reorder-reset").disabled = false;
+        document.getElementById("btn-reorder-hint").disabled = false;
+        document.getElementById("btn-reorder-submit").disabled = false;
+        renderReorderZones();
+
+        shortcutBar.innerHTML = `
+          <div class="shortcut-item"><kbd>1</kbd><span>〜</span><kbd>9</kbd><span>単語を追加</span></div>
+          <div class="shortcut-item"><kbd>Backspace</kbd><span>1つ戻す</span></div>
+          <div class="shortcut-item"><kbd>Enter</kbd><span>確定 / 進む</span></div>
+        `;
+      } else if (item.type === "typing") {
+        typingArea.classList.remove("hidden");
+        const typingBox = document.getElementById("typing-sentence-box");
+        let html = escapeHtml(q.template);
+        q.blanks.forEach((ans, idx) => {
+          const placeholder = ans === "" ? "無冠詞は空欄" : `(${idx + 1})`;
+          html = html.replace(
+            `{${idx}}`,
+            `<input type="text" class="blank-input" data-blank-idx="${idx}" placeholder="${placeholder}" autocomplete="off" autocapitalize="none" spellcheck="false" />`
+          );
+        });
+        typingBox.innerHTML = html;
+
+        const bankBox = document.getElementById("word-bank-box");
+        bankBox.classList.add("hidden");
+        bankBox.innerHTML = `<span class="word-bank-label">語群ヒント:</span>`;
+        item.bankWords.forEach(word => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "bank-chip";
+          chip.textContent = word;
+          chip.addEventListener("click", () => {
+            if (answered) return;
+            const inputs = Array.from(typingBox.querySelectorAll(".blank-input"));
+            const emptyInput = inputs.find(inp => !inp.value.trim()) || inputs[0];
+            if (emptyInput) {
+              emptyInput.value = word;
+              const nextEmpty = inputs.find(inp => !inp.value.trim());
+              if (nextEmpty) nextEmpty.focus();
+            }
+          });
+          bankBox.appendChild(chip);
+        });
+
+        document.getElementById("btn-toggle-bank").textContent = "語群ヒントを表示";
+        document.getElementById("btn-typing-submit").disabled = false;
+
+        const inputs = Array.from(typingBox.querySelectorAll(".blank-input"));
+        inputs.forEach((inp, i) => {
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              if (answered) {
+                goNext();
+              } else if (i < inputs.length - 1) {
+                inputs[i + 1].focus();
+              } else {
+                finalizeTypingAnswer();
+              }
+            }
+          });
+        });
+        if (inputs[0]) setTimeout(() => inputs[0].focus(), 30);
+
+        shortcutBar.innerHTML = `
+          <div class="shortcut-item"><kbd>Tab</kbd><span>次の空欄へ</span></div>
+          <div class="shortcut-item"><kbd>Enter</kbd><span>次欄 / 答え合わせ / 進む</span></div>
+        `;
+      }
+
+      document.getElementById("explanation-panel").classList.add("hidden");
+      document.getElementById("btn-dont-know").disabled = false;
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === total - 1 ? "結果を見る" : "次へ";
+    }
+
+    // --- 並べ替え UI 描画＆操作 ---
+    function renderReorderZones() {
+      const answerZone = document.getElementById("reorder-answer-zone");
+      const poolZone = document.getElementById("reorder-pool-zone");
+
+      answerZone.innerHTML = "";
+      if (reorderSelected.length === 0) {
+        const ph = document.createElement("span");
+        ph.className = "reorder-placeholder";
+        ph.textContent = "下の単語をタップして正しい語順に並べてください";
+        answerZone.appendChild(ph);
+      } else {
+        reorderSelected.forEach((chunk, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-tile";
+          btn.disabled = answered;
+          btn.textContent = chunk.text;
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            reorderSelected.splice(idx, 1);
+            reorderPool.push(chunk);
+            renderReorderZones();
+          });
+          answerZone.appendChild(btn);
+        });
+      }
+
+      poolZone.innerHTML = "";
+      reorderPool.forEach((chunk, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-tile";
+        btn.disabled = answered;
+        btn.innerHTML = `<span class="word-tile-num">${idx + 1}</span><span></span>`;
+        btn.querySelector("span:last-child").textContent = chunk.text;
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          reorderPool.splice(idx, 1);
+          reorderSelected.push(chunk);
+          renderReorderZones();
+        });
+        poolZone.appendChild(btn);
+      });
+    }
+
+    document.getElementById("btn-reorder-undo").addEventListener("click", () => {
+      if (answered || reorderSelected.length === 0) return;
+      const last = reorderSelected.pop();
+      reorderPool.push(last);
+      renderReorderZones();
+    });
+
+    document.getElementById("btn-reorder-reset").addEventListener("click", () => {
+      if (answered || reorderSelected.length === 0) return;
+      reorderPool.push(...reorderSelected);
+      reorderSelected = [];
+      renderReorderZones();
+    });
+
+    document.getElementById("btn-reorder-hint").addEventListener("click", () => {
+      if (answered) return;
+      const item = quizQuestions[currentIndex];
+      if (!item || item.type !== "reorder") return;
+
+      // 最初から間違っている箇所があれば一旦戻す
+      while (reorderSelected.length > 0) {
+        const idx = reorderSelected.length - 1;
+        if (reorderSelected[idx].text !== item.correctChunks[idx]) {
+          reorderPool.push(reorderSelected.pop());
+        } else {
+          break;
+        }
+      }
+
+      const nextTargetIdx = reorderSelected.length;
+      if (nextTargetIdx < item.correctChunks.length) {
+        const targetText = item.correctChunks[nextTargetIdx];
+        const foundPoolIdx = reorderPool.findIndex(c => c.text === targetText);
+        if (foundPoolIdx !== -1) {
+          const [picked] = reorderPool.splice(foundPoolIdx, 1);
+          reorderSelected.push(picked);
+        }
+      }
+      renderReorderZones();
+    });
+
+    document.getElementById("btn-reorder-submit").addEventListener("click", () => {
+      if (answered) return;
+      const item = quizQuestions[currentIndex];
+      const userSentence = reorderSelected.map(c => c.text).join(" ");
+      const correctSentence = item.correctChunks.join(" ");
+      const isCorrect = userSentence === correctSentence;
+
+      const answerZone = document.getElementById("reorder-answer-zone");
+      answerZone.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+      document.getElementById("btn-reorder-undo").disabled = true;
+      document.getElementById("btn-reorder-reset").disabled = true;
+      document.getElementById("btn-reorder-hint").disabled = true;
+      document.getElementById("btn-reorder-submit").disabled = true;
+
+      recordResultAndShowExplanation(isCorrect);
+      renderReorderZones();
+    });
+
+    // --- 穴埋め入力 UI 操作 ---
+    document.getElementById("btn-toggle-bank").addEventListener("click", () => {
+      const bankBox = document.getElementById("word-bank-box");
+      const btn = document.getElementById("btn-toggle-bank");
+      const isHidden = bankBox.classList.toggle("hidden");
+      btn.textContent = isHidden ? "語群ヒントを表示" : "語群ヒントを隠す";
+    });
+
+    function normalizeToken(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function finalizeTypingAnswer() {
+      if (answered) return;
+      const item = quizQuestions[currentIndex];
+      const q = item.qObj;
+      const inputs = Array.from(document.querySelectorAll("#typing-sentence-box .blank-input"));
+
+      let allMatch = true;
+      inputs.forEach((inp, idx) => {
+        const userVal = normalizeToken(inp.value);
+        const primaryExpected = normalizeToken(q.blanks[idx]);
+        const alts = (q.altBlanks && q.altBlanks[idx])
+          ? q.altBlanks[idx].map(normalizeToken)
+          : [primaryExpected];
+
+        const ok = alts.includes(userVal);
+        if (!ok) allMatch = false;
+
+        inp.disabled = true;
+        inp.classList.add(ok ? "is-correct" : "is-wrong");
+        if (!ok) {
+          inp.value = q.blanks[idx] === "" ? "（不要）" : q.blanks[idx];
+        }
+      });
+
+      document.getElementById("btn-typing-submit").disabled = true;
+      recordResultAndShowExplanation(allMatch);
+    }
+
+    document.getElementById("btn-typing-submit").addEventListener("click", finalizeTypingAnswer);
+
+    // --- 4択 UI 解答確定 ---
+    function finalizeChoiceAnswer(selectedIndex) {
+      if (answered) return;
+      const item = quizQuestions[currentIndex];
+      const isCorrect = selectedIndex !== -1 && item.choices[selectedIndex]?.isCorrect === true;
+
+      const buttons = document.querySelectorAll("#mode-choice-area .choice-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (item.choices[idx].isCorrect) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIndex) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      document.getElementById("q-sentence-box").innerHTML = renderHighlightedSentence(item.qObj);
+      recordResultAndShowExplanation(isCorrect);
+    }
+
+    // --- わからない（スキップ） ---
+    document.getElementById("btn-dont-know").addEventListener("click", () => {
+      if (answered) return;
+      const item = quizQuestions[currentIndex];
+      if (item.type === "choice") {
+        finalizeChoiceAnswer(-1);
+      } else if (item.type === "reorder") {
+        document.getElementById("reorder-answer-zone").classList.add("is-wrong");
+        document.getElementById("btn-reorder-undo").disabled = true;
+        document.getElementById("btn-reorder-reset").disabled = true;
+        document.getElementById("btn-reorder-hint").disabled = true;
+        document.getElementById("btn-reorder-submit").disabled = true;
+        recordResultAndShowExplanation(false);
+        renderReorderZones();
+      } else if (item.type === "typing") {
+        const inputs = Array.from(document.querySelectorAll("#typing-sentence-box .blank-input"));
+        inputs.forEach((inp, idx) => {
+          inp.disabled = true;
+          inp.classList.add("is-wrong");
+          inp.value = item.qObj.blanks[idx] === "" ? "（不要）" : item.qObj.blanks[idx];
+        });
+        document.getElementById("btn-typing-submit").disabled = true;
+        recordResultAndShowExplanation(false);
+      }
+    });
+
+    // --- 共通正誤記録＆解説表示 ---
+    function recordResultAndShowExplanation(isCorrect) {
+      answered = true;
+      const item = quizQuestions[currentIndex];
+      const q = item.qObj;
+
+      const weak = getWeakIds();
+      if (isCorrect) {
+        score++;
+        weak.delete(q.id);
+      } else {
+        weak.add(q.id);
+      }
+      saveWeakIds(weak);
+
+      resultsLog.push({ qObj: q, mode: item.type, isCorrect });
+      document.getElementById("quiz-score-badge").textContent = `正解: ${score}`;
+
+      // 解説パネル描画
+      const panel = document.getElementById("explanation-panel");
+      document.getElementById("exp-pattern").textContent = `構文: ${q.pattern}`;
+      const resBadge = document.getElementById("exp-result-badge");
+      resBadge.textContent = isCorrect ? "正解！" : "要復習";
+      resBadge.className = `badge ${isCorrect ? "badge-accent" : "badge-weak"}`;
+
+      document.getElementById("exp-meaning").textContent = `意味: ${q.meaning}`;
+      document.getElementById("exp-en").innerHTML = renderHighlightedSentence(q);
+      document.getElementById("exp-ja").textContent = q.japanese;
+      document.getElementById("exp-note").textContent = `💡 ポイント: ${q.note}`;
+
+      panel.classList.remove("hidden");
+      document.getElementById("btn-dont-know").disabled = true;
+      document.getElementById("btn-next").disabled = false;
+    }
+
+    function goNext() {
+      if (!answered) return;
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    }
+
+    document.getElementById("btn-next").addEventListener("click", goNext);
+
+    // =========================================================================
+    // 結果画面レンダリング
+    // =========================================================================
+    function renderResult() {
+      showView("result");
+      const total = quizQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("res-score").textContent = `${score} / ${total}`;
+      document.getElementById("res-rate").textContent = `正答率 ${pct}%`;
+
+      const list = document.getElementById("res-list");
+      list.innerHTML = "";
+      const wrongQuestions = [];
+
+      resultsLog.forEach(entry => {
+        if (!entry.isCorrect) wrongQuestions.push(entry.qObj);
+        const div = document.createElement("div");
+        div.className = `result-item ${entry.isCorrect ? "is-correct" : "is-wrong"}`;
+        div.innerHTML = `
+          <div>
+            <div class="result-word-title">No.${entry.qObj.id} ${escapeHtml(entry.qObj.pattern)}</div>
+            <div class="result-word-meaning">${escapeHtml(entry.qObj.fullSentence)}<br><span style="opacity:0.85;">${escapeHtml(entry.qObj.japanese)}</span></div>
+          </div>
+          <span class="badge ${entry.isCorrect ? "badge-accent" : "badge-weak"}">${entry.isCorrect ? "正解" : "要復習"}</span>
+        `;
+        list.appendChild(div);
+      });
+
+      const retryWrongBtn = document.getElementById("btn-retry-wrong");
+      if (wrongQuestions.length > 0) {
+        retryWrongBtn.classList.remove("hidden");
+        retryWrongBtn.textContent = `間違えた問題だけ復習する（${wrongQuestions.length}問）`;
+        retryWrongBtn.onclick = () => startQuiz(wrongQuestions);
+      } else {
+        retryWrongBtn.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 構文一覧（リファレンス＆赤シート）画面
+    // =========================================================================
+    function renderRedsheetSentence(qObj) {
+      if (!redsheetEnabled) {
+        return renderHighlightedSentence(qObj);
+      }
+      let html = escapeHtml(qObj.template);
+      qObj.blanks.forEach((ans, idx) => {
+        const display = ans === "" ? "（無冠詞）" : ans;
+        html = html.replace(
+          `{${idx}}`,
+          `<span class="redsheet-mask" onclick="this.classList.toggle('revealed')" title="タップで表示/非表示">${escapeHtml(display)}</span>`
+        );
+      });
+      return html;
+    }
+
+    const dictJumpSelect = document.getElementById("dict-jump-select");
+    dictJumpSelect.addEventListener("change", () => {
+      const targetId = dictJumpSelect.value;
+      if (!targetId) return;
+      const el = document.getElementById(`dict-item-${targetId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      dictJumpSelect.value = "";
+    });
+
+    document.getElementById("btn-toggle-redsheet").addEventListener("click", (e) => {
+      redsheetEnabled = !redsheetEnabled;
+      e.target.classList.toggle("active", redsheetEnabled);
+      e.target.textContent = `赤シート暗記: ${redsheetEnabled ? "ON" : "OFF"}`;
+      renderDictionary();
+    });
+
+    function renderDictionary() {
+      const weakIds = getWeakIds();
+      const listEl = document.getElementById("dict-list");
+      document.getElementById("dict-total-count").textContent = `全 ${allQuestions.length} 問`;
+
+      dictJumpSelect.innerHTML = `<option value="">セクション・番号へ...</option>
+        <option value="1">No.1〜 重要構文編</option>
+        <option value="10">No.10〜 no/not more/less than</option>
+        <option value="19">No.19〜 Let's Practice</option>
+        <option value="28">No.28〜 Practice 10〜17</option>`;
+
+      listEl.innerHTML = "";
+      allQuestions.forEach(q => {
+        const article = document.createElement("article");
+        article.className = "dict-entry";
+        article.id = `dict-item-${q.id}`;
+
+        const meta = document.createElement("div");
+        meta.className = "dict-entry-meta";
+        meta.innerHTML = `
+          <span class="badge badge-accent">No.${q.id}</span>
+          <span class="badge badge-purple">${escapeHtml(q.section)}</span>
+          <span class="badge badge-pos">${escapeHtml(q.label)}</span>
+          ${weakIds.has(q.id) ? '<span class="badge badge-weak">要復習</span>' : ''}
+        `;
+        article.appendChild(meta);
+
+        const patternEl = document.createElement("div");
+        patternEl.className = "dict-pattern";
+        patternEl.textContent = q.pattern;
+        article.appendChild(patternEl);
+
+        const meaningEl = document.createElement("div");
+        meaningEl.className = "dict-meaning";
+        meaningEl.textContent = `意味：${q.meaning}`;
+        article.appendChild(meaningEl);
+
+        const exBox = document.createElement("div");
+        exBox.className = "dict-examples";
+        exBox.innerHTML = `
+          <div class="dict-example-en">${renderRedsheetSentence(q)}</div>
+          <div class="dict-example-ja">${escapeHtml(q.japanese)}</div>
+        `;
+        article.appendChild(exBox);
+
+        const noteEl = document.createElement("div");
+        noteEl.className = "dict-note";
+        noteEl.textContent = `💡 ${q.note}`;
+        article.appendChild(noteEl);
+
+        listEl.appendChild(article);
+      });
+    }
+
+    // =========================================================================
+    // ナビゲーション＆キーボードショートカット
+    // =========================================================================
+    document.getElementById("btn-start").addEventListener("click", () => startQuiz());
+    document.getElementById("btn-retry-same").addEventListener("click", () => startQuiz());
+    document.getElementById("btn-back-setup").addEventListener("click", () => {
+      refreshSetupUI();
+      showView("setup");
+    });
+
+    btnHome.addEventListener("click", () => {
+      refreshSetupUI();
+      showView("setup");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    btnDict.addEventListener("click", () => {
+      renderDictionary();
+      showView("dict");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("settings-modal").classList.contains("hidden")) {
+        if (e.key === "Escape") closeSettingsModal();
+        return;
+      }
+      if (viewQuiz.classList.contains("hidden")) return;
+      const item = quizQuestions[currentIndex];
+      if (!item) return;
+
+      if (item.type === "choice") {
+        if (["1", "2", "3", "4"].includes(e.key) && !answered) {
+          e.preventDefault();
+          finalizeChoiceAnswer(parseInt(e.key, 10) - 1);
+        } else if (e.key === "Enter" && answered) {
+          e.preventDefault();
+          goNext();
+        }
+      } else if (item.type === "reorder") {
+        if (!answered && /^[1-9]$/.test(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (idx < reorderPool.length) {
+            e.preventDefault();
+            const [picked] = reorderPool.splice(idx, 1);
+            reorderSelected.push(picked);
+            renderReorderZones();
+          }
+        } else if (!answered && e.key === "Backspace") {
+          e.preventDefault();
+          if (reorderSelected.length > 0) {
+            reorderPool.push(reorderSelected.pop());
+            renderReorderZones();
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (answered) {
+            goNext();
+          } else if (reorderSelected.length > 0) {
+            document.getElementById("btn-reorder-submit").click();
+          }
+        }
+      } else if (item.type === "typing") {
+        if (e.key === "Enter" && answered) {
+          e.preventDefault();
+          goNext();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 設定モーダル
+    // =========================================================================
+    const settingsModal = document.getElementById("settings-modal");
+    const developerContainer = document.getElementById("developer-settings-container");
+    const copyFeedback = document.getElementById("copy-feedback");
+
+    function openSettingsModal() {
+      copyFeedback.textContent = "";
+      developerContainer.classList.add("hidden");
+      updateWeakBadges();
+      settingsModal.classList.remove("hidden");
+    }
+
+    function closeSettingsModal() {
+      settingsModal.classList.add("hidden");
+      developerContainer.classList.add("hidden");
+    }
+
+    document.getElementById("settings-title-trigger").addEventListener("click", () => {
+      developerContainer.classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-settings").addEventListener("click", openSettingsModal);
+    document.getElementById("btn-close-modal").addEventListener("click", closeSettingsModal);
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) closeSettingsModal();
+    });
+
+    document.getElementById("btn-copy-prompt").addEventListener("click", async () => {
+      const textarea = document.getElementById("ai-prompt-textarea");
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        copyFeedback.textContent = "コピーしました！";
+      } catch {
+        textarea.select();
+        document.execCommand("copy");
+        copyFeedback.textContent = "コピーしました！";
+      }
+      setTimeout(() => { copyFeedback.textContent = ""; }, 3000);
+    });
+
+    document.getElementById("btn-clear-weak").addEventListener("click", () => {
+      saveWeakIds(new Set());
+      if (!viewDict.classList.contains("hidden")) {
+        renderDictionary();
+      }
+      alert("苦手問題リストをリセットしました。");
+    });
+
+    // 初期表示
+    refreshSetupUI();
+  </script>
+</body>
+</html>
+```
